@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+.git/
+.vercel/
+qa/
+qa-readable-*/
+qa-readable-sheets/
+.env
+.env.*
+*.tsbuildinfo
+*.log
+Thumbs.db
+.DS_Store
