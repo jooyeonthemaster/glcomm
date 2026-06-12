@@ -17,3 +17,5 @@ qa-readable-sheets/
 *.log
 Thumbs.db
 .DS_Store
+
+.vercel
