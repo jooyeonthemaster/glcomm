@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  /* ============ COLOR TOKENS — 따뜻한 종이 + PwC 오렌지 ============ */
+  --color-paper: #f7f3ea; /* 기본 배경. 웜 페이퍼 화이트 */
+  --color-cream: #fffdf6; /* 떠 있는 카드 표면 */
+  --color-sand: #ece5d4; /* 가라앉은 패널 / 섹션 구분 */
+  --color-ink: #1a1610; /* 기본 텍스트. 웜 블랙 */
+  --color-ink-soft: #4d463a; /* 보조 텍스트 */
+  --color-mute: #9a917e; /* 음소거 텍스트 / 비활성 */
+  --color-orange: #d04a02; /* 시그니처. PwC 오렌지 */
+  --color-flame: #fe5000; /* 핫 액센트 (글로우 중심) */
+  --color-amber: #ffb600; /* 보조 강조 (아껴 쓸 것) */
+  --color-blood: #c0271c; /* 위험 / 경고 */
+  --color-night: #121008; /* 다크 씬 배경 (ACT 1 위협부) */
+  --color-night-soft: #221c12; /* 다크 씬 카드 표면 */
+  --color-bone: #f2ede3; /* 다크 씬 위의 밝은 텍스트 */
+
+  /* ============ FONT TOKENS ============ */
+  --font-display: var(--font-noto-serif), "Noto Serif KR", serif;
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, "Noto Sans KR", sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
+}
+
+html {
+  background: #f7f3ea;
+}
+
+body {
+  overflow: hidden;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: #d04a02;
+  color: #fffdf6;
+}
+
+/* 프레젠테이션 모드 — 커서 자동 숨김 */
+.cursor-hidden,
+.cursor-hidden * {
+  cursor: none !important;
+}
+
+/* ============ CUSTOM UTILITIES ============ */
+@utility text-stroke-ink {
+  -webkit-text-stroke: 1.5px rgba(26, 22, 16, 0.55);
+  color: transparent;
+}
+@utility text-stroke-orange {
+  -webkit-text-stroke: 1.5px rgba(208, 74, 2, 0.75);
+  color: transparent;
+}
+@utility text-stroke-bone {
+  -webkit-text-stroke: 1.5px rgba(242, 237, 227, 0.6);
+  color: transparent;
+}
+@utility text-balance-k {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+/* Projector legibility pass: mono labels were too small at 1080p. */
+.font-mono.text-xs,
+.font-mono[class*="md:text-xs"] {
+  font-size: 16px !important;
+}
+
+.font-mono.text-sm,
+.font-mono[class*="md:text-sm"] {
+  font-size: 17px !important;
+}
+
+.font-mono[class*="text-[8px]"] {
+  font-size: 14px !important;
+}
+
+.font-mono[class*="text-[9px]"],
+.font-mono[class*="text-[9.5px]"] {
+  font-size: 14px !important;
+}
+
+.font-mono[class*="text-[10px]"],
+.font-mono[class*="text-[10.5px]"] {
+  font-size: 15px !important;
+}
+
+.font-mono[class*="text-[11px]"],
+.font-mono[class*="text-[11.5px]"] {
+  font-size: 16px !important;
+}
+
+.font-mono[class*="text-[12px]"] {
+  font-size: 17px !important;
+}
+
+.font-mono[class*="text-[13px]"] {
+  font-size: 18px !important;
+}
+
+.font-mono[class*="text-[clamp(0.65rem"],
+.font-mono[class*="text-[clamp(0.66rem"],
+.font-mono[class*="text-[clamp(0.7rem"],
+.font-mono[class*="text-[clamp(0.72rem"] {
+  font-size: clamp(1.02rem, 1.22vw, 1.16rem) !important;
+}
+
+.font-mono[class*="text-[clamp(0.8rem"],
+.font-mono[class*="text-[clamp(0.82rem"],
+.font-mono[class*="text-[clamp(0.85rem"] {
+  font-size: clamp(1.08rem, 1.42vw, 1.28rem) !important;
+}
+
+.font-mono[class*="text-[clamp(0.9rem"],
+.font-mono[class*="text-[clamp(0.92rem"],
+.font-mono[class*="text-[clamp(0.95rem"] {
+  font-size: clamp(1.12rem, 1.52vw, 1.36rem) !important;
+}
+
+[class*="text-[clamp(0.78rem"],
+[class*="text-[clamp(0.82rem"],
+[class*="text-[clamp(0.85rem"] {
+  font-size: clamp(1.08rem, 1.42vw, 1.28rem) !important;
+}
+
+[class*="text-[clamp(0.9rem"],
+[class*="text-[clamp(0.92rem"],
+[class*="text-[clamp(0.95rem"],
+[class*="text-[clamp(0.98rem"] {
+  font-size: clamp(1.12rem, 1.52vw, 1.36rem) !important;
+}
+
+.font-mono[class*="text-[0.82em]"] {
+  font-size: 0.95em !important;
+}
+
+sup[class*="text-[0.55em]"] {
+  font-size: max(0.72em, 14px) !important;
+}
+
+/* ============ KEYFRAMES ============ */
+@keyframes blink-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  41% { opacity: 1; }
+  42% { opacity: 0.45; }
+  43% { opacity: 1; }
+  61% { opacity: 1; }
+  62% { opacity: 0.6; }
+  64% { opacity: 1; }
+}
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-blink-caret { animation: blink-caret 1s step-end infinite; }
+.animate-pulse-soft { animation: pulse-soft 3.2s ease-in-out infinite; }
+.animate-float-y { animation: float-y 5.5s ease-in-out infinite; }
+.animate-flicker { animation: flicker 4.5s linear infinite; }
+.animate-marquee-x { animation: marquee-x 36s linear infinite; }
+.animate-spin-slow { animation: spin-slow 60s linear infinite; }
